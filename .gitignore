@@ -1,0 +1,47 @@
+﻿# Credenciales y configuraciones privadas
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Entornos virtuales Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Pruebas Python
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Dependencias y compilaciones frontend
+node_modules/
+dist/
+
+# Archivos locales
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.bak_*
+.DS_Store
+Thumbs.db
+
+# Segundo entorno virtual
+.venv-1/
+
+# Respaldos y archivos temporales
+*.bak
+*.bak-*
+*.respaldo
+*_backup_*
+respaldos_pruebas/
+
+# Resultados de pruebas
+resultado_pruebas_*.xml
