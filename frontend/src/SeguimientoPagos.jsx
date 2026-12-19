@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import EvidenciasValidacion from './EvidenciasValidacion'
+
 
 const estados = [
   {
@@ -528,13 +530,15 @@ export default function SeguimientoPagos() {
                 <p>
                   Pago aprobado: No
                 </p>
-                <small>{resultadoRF08.mensaje}</small>
+                 <small>{resultadoRF08.mensaje}</small>
               </div>
             )}
           </div>
         )}
 
       </section>
+
+      <EvidenciasValidacion intento={detalle} />
 
       <section className="panel" style={{ marginTop: 24 }}>
         <div className="panel-titulo">
