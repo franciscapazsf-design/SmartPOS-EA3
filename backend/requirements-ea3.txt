@@ -1,0 +1,9 @@
+# Versiones observadas en el entorno de verificación del ajuste 99, 23/12/2026.
+# Instalar en una venv nueva. No reemplaza automáticamente requirements.txt existente.
+fastapi==0.141.1
+uvicorn==0.52.1
+SQLAlchemy==2.0.59
+psycopg[binary]==3.3.10
+httpx==0.28.1
+python-dotenv==1.2.2
+pydantic==2.13.4

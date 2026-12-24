@@ -1,0 +1,241 @@
+{
+  "pruebas": 62,
+  "errores": 0,
+  "fallos": 0,
+  "omitidas": 0,
+  "metodo": "Eventos line de sys.settrace y threading.settrace; denominador de líneas ejecutables del módulo estándar trace de Python; sin cobertura de ramas.",
+  "python": "3.12.16",
+  "grupos": {
+    "logica_c2c": {
+      "ejecutables": 1118,
+      "cubiertas": 1035,
+      "porcentaje": 92.58,
+      "archivos": [
+        {
+          "archivo": "app/c2c116/manual.py",
+          "ejecutables": 200,
+          "cubiertas": 199,
+          "faltantes": 1,
+          "porcentaje": 99.5
+        },
+        {
+          "archivo": "app/c2c116/entorno.py",
+          "ejecutables": 141,
+          "cubiertas": 133,
+          "faltantes": 8,
+          "porcentaje": 94.33
+        },
+        {
+          "archivo": "app/c2c116/preparar.py",
+          "ejecutables": 8,
+          "cubiertas": 0,
+          "faltantes": 8,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/c2c116/servicio.py",
+          "ejecutables": 310,
+          "cubiertas": 282,
+          "faltantes": 28,
+          "porcentaje": 90.97
+        },
+        {
+          "archivo": "app/c2c116/respuestas.py",
+          "ejecutables": 271,
+          "cubiertas": 238,
+          "faltantes": 33,
+          "porcentaje": 87.82
+        },
+        {
+          "archivo": "app/c2c116/cierre_comercial.py",
+          "ejecutables": 120,
+          "cubiertas": 116,
+          "faltantes": 4,
+          "porcentaje": 96.67
+        },
+        {
+          "archivo": "app/c2c116/informes.py",
+          "ejecutables": 68,
+          "cubiertas": 67,
+          "faltantes": 1,
+          "porcentaje": 98.53
+        }
+      ]
+    },
+    "infraestructura_c2c": {
+      "ejecutables": 336,
+      "cubiertas": 316,
+      "porcentaje": 94.05,
+      "archivos": [
+        {
+          "archivo": "app/c2c116/api.py",
+          "ejecutables": 181,
+          "cubiertas": 167,
+          "faltantes": 14,
+          "porcentaje": 92.27
+        },
+        {
+          "archivo": "app/c2c116/modelo.py",
+          "ejecutables": 41,
+          "cubiertas": 40,
+          "faltantes": 1,
+          "porcentaje": 97.56
+        },
+        {
+          "archivo": "app/c2c116/simulador.py",
+          "ejecutables": 114,
+          "cubiertas": 109,
+          "faltantes": 5,
+          "porcentaje": 95.61
+        }
+      ]
+    },
+    "servicios_previos": {
+      "ejecutables": 1846,
+      "cubiertas": 421,
+      "porcentaje": 22.81,
+      "archivos": [
+        {
+          "archivo": "app/services/cierre_venta.py",
+          "ejecutables": 186,
+          "cubiertas": 154,
+          "faltantes": 32,
+          "porcentaje": 82.8
+        },
+        {
+          "archivo": "app/services/conciliacion_getnet.py",
+          "ejecutables": 76,
+          "cubiertas": 0,
+          "faltantes": 76,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/services/conciliacion_pago_cloud.py",
+          "ejecutables": 149,
+          "cubiertas": 10,
+          "faltantes": 139,
+          "porcentaje": 6.71
+        },
+        {
+          "archivo": "app/services/conciliacion_pago_pos.py",
+          "ejecutables": 100,
+          "cubiertas": 11,
+          "faltantes": 89,
+          "porcentaje": 11.0
+        },
+        {
+          "archivo": "app/services/consulta_pago_getnet.py",
+          "ejecutables": 77,
+          "cubiertas": 0,
+          "faltantes": 77,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/services/consulta_transaccion_pos.py",
+          "ejecutables": 74,
+          "cubiertas": 6,
+          "faltantes": 68,
+          "porcentaje": 8.11
+        },
+        {
+          "archivo": "app/services/coordinador_pago_getnet.py",
+          "ejecutables": 63,
+          "cubiertas": 0,
+          "faltantes": 63,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/services/getnet.py",
+          "ejecutables": 264,
+          "cubiertas": 23,
+          "faltantes": 241,
+          "porcentaje": 8.71
+        },
+        {
+          "archivo": "app/services/identidad_getnet.py",
+          "ejecutables": 44,
+          "cubiertas": 5,
+          "faltantes": 39,
+          "porcentaje": 11.36
+        },
+        {
+          "archivo": "app/services/inicio_pago_getnet.py",
+          "ejecutables": 47,
+          "cubiertas": 0,
+          "faltantes": 47,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/services/normalizacion_respuesta_cloud.py",
+          "ejecutables": 53,
+          "cubiertas": 6,
+          "faltantes": 47,
+          "porcentaje": 11.32
+        },
+        {
+          "archivo": "app/services/normalizacion_respuesta_pos.py",
+          "ejecutables": 89,
+          "cubiertas": 4,
+          "faltantes": 85,
+          "porcentaje": 4.49
+        },
+        {
+          "archivo": "app/services/procesamiento_pagos.py",
+          "ejecutables": 231,
+          "cubiertas": 146,
+          "faltantes": 85,
+          "porcentaje": 63.2
+        },
+        {
+          "archivo": "app/services/recuperacion_pago_getnet.py",
+          "ejecutables": 92,
+          "cubiertas": 0,
+          "faltantes": 92,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/services/referencia_getnet.py",
+          "ejecutables": 50,
+          "cubiertas": 33,
+          "faltantes": 17,
+          "porcentaje": 66.0
+        },
+        {
+          "archivo": "app/services/solicitud_pago_getnet.py",
+          "ejecutables": 52,
+          "cubiertas": 0,
+          "faltantes": 52,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/services/validacion_consulta_pos.py",
+          "ejecutables": 38,
+          "cubiertas": 7,
+          "faltantes": 31,
+          "porcentaje": 18.42
+        },
+        {
+          "archivo": "app/services/validacion_datos_venta_pos.py",
+          "ejecutables": 58,
+          "cubiertas": 6,
+          "faltantes": 52,
+          "porcentaje": 10.34
+        },
+        {
+          "archivo": "app/services/validacion_pago_getnet.py",
+          "ejecutables": 37,
+          "cubiertas": 0,
+          "faltantes": 37,
+          "porcentaje": 0.0
+        },
+        {
+          "archivo": "app/services/ventas_getnet.py",
+          "ejecutables": 66,
+          "cubiertas": 10,
+          "faltantes": 56,
+          "porcentaje": 15.15
+        }
+      ]
+    }
+  }
+}

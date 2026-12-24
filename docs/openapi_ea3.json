@@ -1,0 +1,1977 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SmartPOS API",
+    "description": "Sistema web de ventas, inventario y pagos Getnet C2C",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/productos/": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Listar Productos",
+        "operationId": "listar_productos_productos__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductoRespuesta"
+                  },
+                  "type": "array",
+                  "title": "Response Listar Productos Productos  Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Crear Producto",
+        "operationId": "crear_producto_productos__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductoCrear"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/productos/{producto_id}": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Obtener Producto",
+        "operationId": "obtener_producto_productos__producto_id__get",
+        "parameters": [
+          {
+            "name": "producto_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Producto Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Editar Producto",
+        "operationId": "editar_producto_productos__producto_id__put",
+        "parameters": [
+          {
+            "name": "producto_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Producto Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductoEditar"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventario/movimientos": {
+      "get": {
+        "tags": [
+          "Inventario"
+        ],
+        "summary": "Listar Movimientos",
+        "operationId": "listar_movimientos_inventario_movimientos_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MovimientoRespuesta"
+                  },
+                  "type": "array",
+                  "title": "Response Listar Movimientos Inventario Movimientos Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Inventario"
+        ],
+        "summary": "Registrar Movimiento",
+        "operationId": "registrar_movimiento_inventario_movimientos_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MovimientoCrear"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovimientoRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventario/alertas": {
+      "get": {
+        "tags": [
+          "Inventario"
+        ],
+        "summary": "Obtener Alertas Stock",
+        "operationId": "obtener_alertas_stock_inventario_alertas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ventas/": {
+      "get": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Listar Ventas",
+        "operationId": "listar_ventas_ventas__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Crear Venta",
+        "operationId": "crear_venta_ventas__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VentaCrear"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VentaRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ventas/{venta_id}": {
+      "get": {
+        "tags": [
+          "Ventas"
+        ],
+        "summary": "Obtener Venta",
+        "operationId": "obtener_venta_ventas__venta_id__get",
+        "parameters": [
+          {
+            "name": "venta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Venta Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VentaRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagos/intentos": {
+      "post": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Crear Intento Pago",
+        "operationId": "crear_intento_pago_pagos_intentos_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntentoPagoCrear"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntentoPagoRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagos/intentos/{intento_id}": {
+      "get": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Obtener Intento Pago",
+        "operationId": "obtener_intento_pago_pagos_intentos__intento_id__get",
+        "parameters": [
+          {
+            "name": "intento_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Intento Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntentoPagoRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagos/ventas/{venta_id}/intentos": {
+      "get": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Listar Intentos Venta",
+        "operationId": "listar_intentos_venta_pagos_ventas__venta_id__intentos_get",
+        "parameters": [
+          {
+            "name": "venta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Venta Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IntentoPagoRespuesta"
+                  },
+                  "title": "Response Listar Intentos Venta Pagos Ventas  Venta Id  Intentos Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagos/intentos/{intento_id}/preparar-getnet": {
+      "post": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Preparar Pago Getnet",
+        "operationId": "preparar_pago_getnet_pagos_intentos__intento_id__preparar_getnet_post",
+        "parameters": [
+          {
+            "name": "intento_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Intento Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagos/intentos/{intento_id}/conciliar-pos": {
+      "post": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Conciliar Intento Pago Pos",
+        "description": "Consulta una transaccion Getnet ya registrada\nmediante GET_TRANSACTION (comando 99).\n\nNo envia SALE.\nNo modifica el estado de la venta.\nNo confirma pagos automaticamente.",
+        "operationId": "conciliar_intento_pago_pos_pagos_intentos__intento_id__conciliar_pos_post",
+        "parameters": [
+          {
+            "name": "intento_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Intento Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagos/intentos/{intento_id}/conciliar-cloud": {
+      "post": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Conciliar Intento Pago Cloud",
+        "description": "Consulta el estado de una transaccion en Getnet Cloud.\n\nNo envia SALE.\nNo modifica PostgreSQL.\nNo marca ventas como pagadas.\nNo autoriza reenvios automaticos.",
+        "operationId": "conciliar_intento_pago_cloud_pagos_intentos__intento_id__conciliar_cloud_post",
+        "parameters": [
+          {
+            "name": "intento_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Intento Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagos/intentos/{intento_id}/simulacion-rf08": {
+      "get": {
+        "tags": [
+          "RF08 - Simulacion"
+        ],
+        "summary": "Simular Verificacion Rf08",
+        "operationId": "simular_verificacion_rf08_pagos_intentos__intento_id__simulacion_rf08_get",
+        "parameters": [
+          {
+            "name": "intento_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Intento Id"
+            }
+          },
+          {
+            "name": "escenario",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "coincide",
+                "monto_distinto",
+                "ticket_distinto"
+              ],
+              "type": "string",
+              "default": "coincide",
+              "title": "Escenario"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidencias-validacion": {
+      "post": {
+        "tags": [
+          "EA3 - RF09 y RF10 - Evidencias"
+        ],
+        "summary": "Registrar Evidencia",
+        "operationId": "registrar_evidencia_evidencias_validacion_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenciaCrear"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenciaRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "EA3 - RF09 y RF10 - Evidencias"
+        ],
+        "summary": "Listar Evidencias",
+        "operationId": "listar_evidencias_evidencias_validacion_get",
+        "parameters": [
+          {
+            "name": "intento_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Intento Id"
+            }
+          },
+          {
+            "name": "escenario",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "coincide",
+                    "monto_distinto",
+                    "ticket_distinto"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Escenario"
+            }
+          },
+          {
+            "name": "resultado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "COINCIDENCIA_SIMULADA",
+                    "INCONSISTENCIA_SIMULADA"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Resultado"
+            }
+          },
+          {
+            "name": "origen",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "SIMULADO",
+                    "UAT"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Origen"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EvidenciaRespuesta"
+                  },
+                  "title": "Response Listar Evidencias Evidencias Validacion Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidencias-validacion/{evidencia_id}": {
+      "get": {
+        "tags": [
+          "EA3 - RF09 y RF10 - Evidencias"
+        ],
+        "summary": "Consultar Evidencia",
+        "operationId": "consultar_evidencia_evidencias_validacion__evidencia_id__get",
+        "parameters": [
+          {
+            "name": "evidencia_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Evidencia Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenciaRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidencias-validacion/simulacion-rf08": {
+      "post": {
+        "tags": [
+          "EA3 - RF09 y RF10 - Evidencias"
+        ],
+        "summary": "Ejecutar Y Registrar Rf08",
+        "operationId": "ejecutar_y_registrar_rf08_evidencias_validacion_simulacion_rf08_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenciaSimulacionCrear"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenciaRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/configuracion": {
+      "get": {
+        "tags": [
+          "RF01 - Configuracion Getnet UAT"
+        ],
+        "summary": "Obtener Configuracion",
+        "operationId": "obtener_configuracion_integracion_getnet_configuracion_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracionRespuesta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/autenticacion/verificar": {
+      "post": {
+        "tags": [
+          "RF01 - Configuracion Getnet UAT"
+        ],
+        "summary": "Verificar Autenticacion",
+        "operationId": "verificar_autenticacion_integracion_getnet_autenticacion_verificar_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutenticacionRespuesta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/perfil": {
+      "get": {
+        "tags": [
+          "RF01 - Perfil de configuracion"
+        ],
+        "summary": "Obtener Perfil",
+        "operationId": "obtener_perfil_integracion_getnet_perfil_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerfilRespuesta"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "RF01 - Perfil de configuracion"
+        ],
+        "summary": "Guardar Perfil",
+        "operationId": "guardar_perfil_integracion_getnet_perfil_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerfilRespuesta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/conexion/verificar": {
+      "post": {
+        "tags": [
+          "RF01 - Perfil de configuracion"
+        ],
+        "summary": "Verificar Conexion",
+        "operationId": "verificar_conexion_integracion_getnet_conexion_verificar_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConexionRespuesta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/comandos/panel": {
+      "get": {
+        "tags": [
+          "Pruebas C2C 1.16"
+        ],
+        "summary": "Panel",
+        "operationId": "panel_integracion_getnet_comandos_panel_get",
+        "parameters": [
+          {
+            "name": "selector",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Selector"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/comandos/ejecutar/{clave}": {
+      "post": {
+        "tags": [
+          "Pruebas C2C 1.16"
+        ],
+        "summary": "Enviar",
+        "operationId": "enviar_integracion_getnet_comandos_ejecutar__clave__post",
+        "parameters": [
+          {
+            "name": "clave",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Clave"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/comandos/confirmar-venta": {
+      "post": {
+        "tags": [
+          "Pruebas C2C 1.16"
+        ],
+        "summary": "Confirmar Venta",
+        "operationId": "confirmar_venta_integracion_getnet_comandos_confirmar_venta_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/integracion-getnet/comandos/intentos": {
+      "post": {
+        "tags": [
+          "Pruebas C2C 1.16"
+        ],
+        "summary": "Preparar Intento",
+        "operationId": "preparar_intento_integracion_getnet_comandos_intentos_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidencias-validacion/resumen/indicadores": {
+      "get": {
+        "tags": [
+          "EA3 - RF11 y RF12"
+        ],
+        "summary": "Indicadores",
+        "operationId": "indicadores_evidencias_validacion_resumen_indicadores_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidencias-validacion/matriz/escenarios": {
+      "get": {
+        "tags": [
+          "EA3 - RF11 y RF12"
+        ],
+        "summary": "Matriz",
+        "operationId": "matriz_evidencias_validacion_matriz_escenarios_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Inicio",
+        "operationId": "inicio__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AutenticacionRespuesta": {
+        "properties": {
+          "ambiente": {
+            "type": "string",
+            "title": "Ambiente"
+          },
+          "autenticado": {
+            "type": "boolean",
+            "title": "Autenticado"
+          },
+          "mensaje": {
+            "type": "string",
+            "title": "Mensaje"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ambiente",
+          "autenticado",
+          "mensaje"
+        ],
+        "title": "AutenticacionRespuesta"
+      },
+      "ConexionRespuesta": {
+        "properties": {
+          "ambiente": {
+            "type": "string",
+            "title": "Ambiente",
+            "default": "UAT"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          },
+          "connected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connected"
+          },
+          "id_pos_txs": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Pos Txs"
+          },
+          "response_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Code"
+          },
+          "response_message": {
+            "type": "string",
+            "title": "Response Message"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "estado",
+          "response_message",
+          "fecha"
+        ],
+        "title": "ConexionRespuesta"
+      },
+      "ConfiguracionRespuesta": {
+        "properties": {
+          "ambiente_objetivo": {
+            "type": "string",
+            "title": "Ambiente Objetivo"
+          },
+          "url_configurada": {
+            "type": "boolean",
+            "title": "Url Configurada"
+          },
+          "url_uat_autorizada": {
+            "type": "boolean",
+            "title": "Url Uat Autorizada"
+          },
+          "credenciales_configuradas": {
+            "type": "boolean",
+            "title": "Credenciales Configuradas"
+          },
+          "terminal_configurado": {
+            "type": "boolean",
+            "title": "Terminal Configurado"
+          },
+          "listo_para_autenticar": {
+            "type": "boolean",
+            "title": "Listo Para Autenticar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ambiente_objetivo",
+          "url_configurada",
+          "url_uat_autorizada",
+          "credenciales_configuradas",
+          "terminal_configurado",
+          "listo_para_autenticar"
+        ],
+        "title": "ConfiguracionRespuesta"
+      },
+      "DetalleVentaRespuesta": {
+        "properties": {
+          "producto_id": {
+            "type": "integer",
+            "title": "Producto Id"
+          },
+          "cantidad": {
+            "type": "integer",
+            "title": "Cantidad"
+          },
+          "precio_unitario": {
+            "type": "integer",
+            "title": "Precio Unitario"
+          },
+          "subtotal": {
+            "type": "integer",
+            "title": "Subtotal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "producto_id",
+          "cantidad",
+          "precio_unitario",
+          "subtotal"
+        ],
+        "title": "DetalleVentaRespuesta"
+      },
+      "EvidenciaCrear": {
+        "properties": {
+          "intento_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Intento Id"
+          },
+          "escenario": {
+            "type": "string",
+            "enum": [
+              "coincide",
+              "monto_distinto",
+              "ticket_distinto"
+            ],
+            "title": "Escenario"
+          },
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "COINCIDENCIA_SIMULADA",
+              "INCONSISTENCIA_SIMULADA"
+            ],
+            "title": "Resultado"
+          },
+          "origen": {
+            "type": "string",
+            "const": "SIMULADO",
+            "title": "Origen"
+          },
+          "observaciones": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observaciones"
+          },
+          "referencia_evidencia": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Referencia Evidencia"
+          }
+        },
+        "type": "object",
+        "required": [
+          "intento_id",
+          "escenario",
+          "resultado",
+          "origen",
+          "referencia_evidencia"
+        ],
+        "title": "EvidenciaCrear"
+      },
+      "EvidenciaRespuesta": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "intento_id": {
+            "type": "integer",
+            "title": "Intento Id"
+          },
+          "escenario": {
+            "type": "string",
+            "title": "Escenario"
+          },
+          "resultado": {
+            "type": "string",
+            "title": "Resultado"
+          },
+          "origen": {
+            "type": "string",
+            "title": "Origen"
+          },
+          "observaciones": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observaciones"
+          },
+          "referencia_evidencia": {
+            "type": "string",
+            "title": "Referencia Evidencia"
+          },
+          "fecha_creacion": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Creacion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "intento_id",
+          "escenario",
+          "resultado",
+          "origen",
+          "observaciones",
+          "referencia_evidencia",
+          "fecha_creacion"
+        ],
+        "title": "EvidenciaRespuesta"
+      },
+      "EvidenciaSimulacionCrear": {
+        "properties": {
+          "intento_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Intento Id"
+          },
+          "escenario": {
+            "type": "string",
+            "enum": [
+              "coincide",
+              "monto_distinto",
+              "ticket_distinto"
+            ],
+            "title": "Escenario"
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "title": "Motivo"
+          },
+          "observaciones": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observaciones"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "intento_id",
+          "escenario",
+          "motivo"
+        ],
+        "title": "EvidenciaSimulacionCrear"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntentoPagoCrear": {
+        "properties": {
+          "venta_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Venta Id"
+          },
+          "clave_idempotencia": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Clave Idempotencia"
+          }
+        },
+        "type": "object",
+        "required": [
+          "venta_id",
+          "clave_idempotencia"
+        ],
+        "title": "IntentoPagoCrear"
+      },
+      "IntentoPagoRespuesta": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "venta_id": {
+            "type": "integer",
+            "title": "Venta Id"
+          },
+          "monto": {
+            "type": "integer",
+            "title": "Monto"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          },
+          "clave_idempotencia": {
+            "type": "string",
+            "title": "Clave Idempotencia"
+          },
+          "id_transaccion_getnet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Transaccion Getnet"
+          },
+          "fecha_creacion": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Creacion"
+          },
+          "fecha_actualizacion": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Actualizacion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "venta_id",
+          "monto",
+          "estado",
+          "clave_idempotencia",
+          "id_transaccion_getnet",
+          "fecha_creacion",
+          "fecha_actualizacion"
+        ],
+        "title": "IntentoPagoRespuesta"
+      },
+      "ItemVentaCrear": {
+        "properties": {
+          "producto_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Producto Id"
+          },
+          "cantidad": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Cantidad"
+          }
+        },
+        "type": "object",
+        "required": [
+          "producto_id",
+          "cantidad"
+        ],
+        "title": "ItemVentaCrear"
+      },
+      "MovimientoCrear": {
+        "properties": {
+          "producto_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Producto Id"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "ENTRADA",
+              "SALIDA"
+            ],
+            "title": "Tipo"
+          },
+          "cantidad": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Cantidad"
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "title": "Motivo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "producto_id",
+          "tipo",
+          "cantidad",
+          "motivo"
+        ],
+        "title": "MovimientoCrear"
+      },
+      "MovimientoRespuesta": {
+        "properties": {
+          "producto_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Producto Id"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "ENTRADA",
+              "SALIDA"
+            ],
+            "title": "Tipo"
+          },
+          "cantidad": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Cantidad"
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "title": "Motivo"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "stock_anterior": {
+            "type": "integer",
+            "title": "Stock Anterior"
+          },
+          "stock_nuevo": {
+            "type": "integer",
+            "title": "Stock Nuevo"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "producto_id",
+          "tipo",
+          "cantidad",
+          "motivo",
+          "id",
+          "stock_anterior",
+          "stock_nuevo",
+          "fecha"
+        ],
+        "title": "MovimientoRespuesta"
+      },
+      "PerfilRespuesta": {
+        "properties": {
+          "ambiente": {
+            "type": "string",
+            "title": "Ambiente"
+          },
+          "origen": {
+            "type": "string",
+            "title": "Origen"
+          },
+          "perfil_activo": {
+            "type": "boolean",
+            "title": "Perfil Activo"
+          },
+          "id_terminal": {
+            "type": "string",
+            "title": "Id Terminal"
+          },
+          "id_sucursal": {
+            "type": "string",
+            "title": "Id Sucursal"
+          },
+          "serial_number": {
+            "type": "string",
+            "title": "Serial Number"
+          },
+          "client_id_configurado": {
+            "type": "boolean",
+            "title": "Client Id Configurado"
+          },
+          "client_secret_configurado": {
+            "type": "boolean",
+            "title": "Client Secret Configurado"
+          },
+          "url_uat_autorizada": {
+            "type": "boolean",
+            "title": "Url Uat Autorizada"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ambiente",
+          "origen",
+          "perfil_activo",
+          "id_terminal",
+          "id_sucursal",
+          "serial_number",
+          "client_id_configurado",
+          "client_secret_configurado",
+          "url_uat_autorizada"
+        ],
+        "title": "PerfilRespuesta"
+      },
+      "ProductoCrear": {
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Sku"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "precio": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Precio"
+          },
+          "stock_actual": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Stock Actual"
+          },
+          "stock_minimo": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Stock Minimo",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku",
+          "nombre",
+          "precio",
+          "stock_actual"
+        ],
+        "title": "ProductoCrear"
+      },
+      "ProductoEditar": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "precio": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Precio"
+          },
+          "stock_minimo": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Stock Minimo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "precio",
+          "stock_minimo"
+        ],
+        "title": "ProductoEditar"
+      },
+      "ProductoRespuesta": {
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Sku"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "precio": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Precio"
+          },
+          "stock_actual": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Stock Actual"
+          },
+          "stock_minimo": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Stock Minimo",
+            "default": 5
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku",
+          "nombre",
+          "precio",
+          "stock_actual",
+          "id",
+          "activo"
+        ],
+        "title": "ProductoRespuesta"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VentaCrear": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemVentaCrear"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "VentaCrear"
+      },
+      "VentaRespuesta": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha"
+          },
+          "detalles": {
+            "items": {
+              "$ref": "#/components/schemas/DetalleVentaRespuesta"
+            },
+            "type": "array",
+            "title": "Detalles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "total",
+          "estado",
+          "fecha",
+          "detalles"
+        ],
+        "title": "VentaRespuesta"
+      }
+    }
+  }
+}

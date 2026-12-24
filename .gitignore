@@ -45,3 +45,34 @@ respaldos_pruebas/
 
 # Resultados de pruebas
 resultado_pruebas_*.xml
+
+# SmartPOS EA3: archivos locales (añadir a .gitignore; no sustituir las reglas actuales)
+.env
+.env.*
+!.env.example
+!.env.ea3.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules
+dist/
+*.log
+!docs/pruebas.log
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.bak
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+SmartPOS_respaldo*/
+respaldo*/
+evidencias_crudas/
