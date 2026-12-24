@@ -1,4 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
+import ComandosC2C from './ComandosC2C'
+import MatrizEscenarios from './MatrizEscenarios'
+import './ComandosC2C.css'
 
 const API = '/api-pruebas/integracion-getnet'
 
@@ -127,7 +130,7 @@ function Estado({ titulo, activo }) {
   )
 }
 
-export default function IntegracionGetnet() {
+function ConfiguracionGetnet({ onBloqueo }) {
 
   const [perfil, setPerfil] = useState(null)
   const [configuracion, setConfiguracion] = useState(null)
@@ -379,23 +382,13 @@ export default function IntegracionGetnet() {
 
   const ocupado = cargando || guardando || probandoConexion
 
+  useEffect(() => {
+    onBloqueo?.(ocupado || editando)
+    return () => onBloqueo?.(false)
+  }, [ocupado, editando, onBloqueo])
+
   return (
     <>
-
-      <div className="bienvenida">
-        <div>
-          <h2>Integración Getnet C2C</h2>
-
-          <p>
-            Plataforma interna de apoyo a la validación
-            técnica de integraciones en ambiente UAT.
-          </p>
-        </div>
-
-        <span className="etiqueta-demo">
-          AMBIENTE DE PRUEBAS
-        </span>
-      </div>
 
       <section
         className="panel"
@@ -878,9 +871,55 @@ export default function IntegracionGetnet() {
   )
 }
 
+const seccionesC2C = [
+  ['configuracion', 'Configuración y conexión'],
+  ['comandos', 'Comandos C2C'],
+  ['matriz', 'Matriz de escenarios'],
+]
 
+export default function IntegracionGetnet() {
+  const [seccion, setSeccion] = useState('configuracion')
+  const [bloqueado, setBloqueado] = useState(false)
 
+  return (
+    <>
+      <div className="bienvenida">
+        <div>
+          <h2>Integración Getnet C2C</h2>
 
+          <p>
+            Plataforma interna de apoyo a la validación
+            técnica de integraciones en ambiente UAT.
+          </p>
+        </div>
 
+        <span className="etiqueta-demo">
+          AMBIENTE DE PRUEBAS
+        </span>
+      </div>
+      <nav className="c2c-secciones" aria-label="Secciones de integración">
+        {seccionesC2C.map(([id, titulo]) => (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={seccion === id}
+            disabled={bloqueado && seccion !== id}
+            onClick={() => setSeccion(id)}
+          >
+            {titulo}
+          </button>
+        ))}
+      </nav>
 
-
+      {seccion === 'configuracion' && (
+        <ConfiguracionGetnet onBloqueo={setBloqueado} />
+      )}
+      {seccion === 'comandos' && (
+        <div className="c2c-en-smartpos">
+          <ComandosC2C onBloqueo={setBloqueado} />
+        </div>
+      )}
+      {seccion === 'matriz' && <MatrizEscenarios />}
+    </>
+  )
+}

@@ -200,7 +200,7 @@ function App() {
 
     cargarTodo()
     return () => controlador.abort()
-  }, [])
+  }, [seccion])
 
   // Actualizar datos de una sección
   async function actualizar(tipo) {

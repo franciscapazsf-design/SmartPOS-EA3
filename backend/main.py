@@ -1,3 +1,5 @@
+from app.c2c116.api import router as comandos_c2c, avisos as avisos_c2c
+from app.c2c116.informes import router as informes_c2c
 from app.routers.simulacion_rf08 import router as simulacion_rf08_router
 
 from fastapi import FastAPI
@@ -49,6 +51,9 @@ app.include_router(simulacion_rf08_router)
 app.include_router(evidencias_validacion_router)
 app.include_router(integracion_getnet_router)
 app.include_router(perfiles_getnet_router)
+app.include_router(comandos_c2c)
+app.include_router(avisos_c2c)
+app.include_router(informes_c2c)
 
 
 @app.get("/")

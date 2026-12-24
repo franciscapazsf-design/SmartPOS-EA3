@@ -34,6 +34,8 @@ class CierreVentaError(Exception):
 def cerrar_venta_pagada(
     db: Session,
     intento_id: int,
+    *,
+    consultar=None,
 ):
     """
     Confirma comercialmente una venta aprobada.
@@ -63,7 +65,9 @@ def cerrar_venta_pagada(
         # modifica los registros comerciales.
 
         try:
-            conciliacion = conciliar_pago_pendiente_cloud(
+            # El panel C2C aporta una consulta interna usando el perfil UAT activo.
+            # Las llamadas anteriores conservan su conciliador habitual.
+            conciliacion = (consultar or conciliar_pago_pendiente_cloud)(
                 db=db,
                 intento_id=intento_id,
             )
@@ -182,6 +186,12 @@ def cerrar_venta_pagada(
                 "Los identificadores conciliados "
                 "no coinciden con PostgreSQL"
             )
+
+        if (
+            ("ticket_conciliado" in conciliacion and conciliacion["ticket_conciliado"] != intento.ticket_number)
+            or ("monto_conciliado" in conciliacion and conciliacion["monto_conciliado"] != intento.monto)
+        ):
+            raise CierreVentaError("El ticket o monto cambió después de la consulta")
 
         # ------------------------------------------
         # 5. OBTENER DETALLES DE LA VENTA
